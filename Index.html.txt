@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A New Year Surprise · 2027</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #07090E;
+            --bg-secondary: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-primary: #E11D48;
+            --accent-secondary: #F59E0B;
+            --gold: #D4AF37;
+            --glass-bg: rgba(15, 23, 42, 0.65);
+            --glass-border: rgba(225, 29, 72, 0.25);
+            --card-radius: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Ambient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 15%, rgba(225, 29, 72, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #07090E 0%, #0F172A 50%, #07090E 100%);
+            z-index: -1;
+        }
+
+        /* Stars */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Section Container */
+        .page-section {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .page-section.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Glassmorphic Container */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius);
+            padding: 2.5rem 1.8rem;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(225, 29, 72, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), var(--gold), var(--accent-primary), transparent);
+        }
+
+        /* Audio Toggle */
+        #audioToggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        #audioToggle:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-primary);
+        }
+
+        .sound-waves span {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            background: var(--gold);
+            margin: 0 1px;
+            border-radius: 2px;
+            animation: pulse 1s infinite ease-in-out;
+        }
+
+        .sound-waves.playing span:nth-child(2) { animation-delay: 0.2s; height: 18px; }
+        .sound-waves.playing span:nth-child(3) { animation-delay: 0.4s; height: 10px; }
+        .sound-waves.playing span:nth-child(4) { animation-delay: 0.1s; height: 14px; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+        }
+
+        /* Typography */
+        .title-script {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .title-serif {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FFF 0%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--accent-primary), #9F1239);
+            color: #FFF;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(225, 29, 72, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(225, 29, 72, 0.5);
+            background: linear-gradient(135deg, #F43F5E, var(--accent-primary));
+        }
+
+        /* Section 1: Intro Hero */
+        .hero-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #FFF;
+            line-height: 1;
+            margin: 1.5rem 0 2rem;
+            letter-spacing: -0.05em;
+            background: linear-gradient(180deg, #FFF 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        /* Section 2: Journey Path */
+        .journey-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .journey-container::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent-primary), var(--gold), transparent);
+        }
+
+        .journey-step {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            text-align: left;
+        }
+
+        .journey-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 10px var(--gold);
+            flex-shrink: 0;
+        }
+
+        .journey-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+
+        .journey-content p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section 3: Photo Cards */
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            margin: 2rem 0;
+            user-select: none;
+        }
+
+        .photo-card {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.4s ease;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .photo-card.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateX(0);
+            z-index: 2;
+        }
+
+        .photo-card.prev {
+            transform: scale(0.95) translateX(-20px);
+            opacity: 0.4;
+            z-index: 1;
+        }
+
+        .photo-card.next {
+            transform: scale(0.95) translateX(20px);
+            opacity: 0.4;
+            z-index: 1;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0; left: 0;
+        }
+
+        .photo-caption {
+            position: relative;
+            z-index: 3;
+            background: linear-gradient(to top, rgba(7, 9, 14, 0.95) 0%, transparent 100%);
+            padding: 2rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .photo-caption h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #FFF;
+            margin-bottom: 0.3rem;
+        }
+
+        .photo-caption p {
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+
+        /* Section 4: Letter */
+        .envelope-container {
+            position: relative;
+            margin: 2rem auto;
+            cursor: pointer;
+            width: 220px;
+            height: 160px;
+        }
+
+        .envelope {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.03);
+        }
+
+        .heart-seal {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-primary), #9F1239);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(225, 29, 72, 0.6);
+            animation: pulse-heart 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-heart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .heart-svg {
+            width: 30px;
+            height: 30px;
+            fill: #FFF;
+        }
+
+        .letter-content {
+            background: #FFFBF0;
+            color: #1E293B;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 90%;
+            max-width: 440px;
+            max-height: 80vh;
+            overflow-y: auto;
+            z-index: 200;
+            text-align: left;
+            transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .letter-content.open {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .letter-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #9F1239;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .letter-content p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+            color: #334155;
+        }
+
+        .letter-signoff {
+            text-align: right;
+            font-family: 'Sacramento', cursive;
+            font-size: 2rem;
+            color: #9F1239;
+            margin-top: 2rem;
+        }
+
+        .overlay-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 150;
+            display: none;
+        }
+
+        .overlay-bg.active {
+            display: block;
+        }
+
+        /* Section 5: Finale */
+        .finale-title {
+            font-family: 'Sacramento', cursive;
+            font-size: 4rem;
+            color: var(--accent-primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Particles */
+        #particle-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            z-index: 10;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #FFF;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--accent-primary);
+        }
+
+        @media (max-width: 480px) {
+            .page-section { padding: 4rem 1rem; }
+            .glass-card { padding: 2rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Stars -->
+    <canvas id="starfield"></canvas>
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Audio Toggle -->
+    <button id="audioToggle" aria-label="Toggle Audio">
+        <div id="soundWaves" class="sound-waves">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+    <!-- Background Music -->
+    <!-- Place your song.mp3 in the same folder and uncomment the line below -->
+    <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+    <!-- SECTION 1: HERO -->
+    <section id="sec-hero" class="page-section active">
+        <div class="glass-card">
+            <div class="title-script">Welcome</div>
+            <h1 class="title-serif">2027</h1>
+            <p class="subtitle">A little journey together, written in stars & memories.</p>
+            
+            <div class="hero-date">Muskan & Duggu</div>
+
+            <button class="btn" onclick="nextSection(1)">
+                <span>Begin Our Journey</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: PATH -->
+    <section id="sec-path" class="page-section">
+        <div class="glass-card">
+            <h2 class="title-serif">Our Path</h2>
+            <p class="subtitle">Looking back at the moments that brought us here.</p>
+
+            <div class="journey-container">
+                <div class="journey-step">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h4>The Beginning</h4>
+                        <p>Where everything started changing for the better.</p>
+                    </div>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h4>Countless Laughter</h4>
+                        <p>Through every late night and silly conversation.</p>
+                    </div>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-dot"></div>
+                    <div class="journey-content">
+                        <h4>Stronger Together</h4>
+                        <p>Turning ordinary days into our favorite memories.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextSection(2)">
+                <span>View Cute Memories</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MEMORIES -->
+    <section id="sec-memories" class="page-section">
+        <div class="glass-card" style="padding-bottom: 5rem;">
+            <h2 class="title-serif">Cute Memories</h2>
+            <p class="subtitle">Swipe to look through the moments closest to my heart</p>
+
+            <div class="gallery-container" id="gallery">
+                <!-- PHOTO 1 -->
+                <div class="photo-card active" data-index="0">
+                    <!-- Ensure photo1.jpg is in the same folder -->
+                    <img src="photo1.jpg" alt="Memory 1" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80'">
+                    <div class="photo-caption">
+                        <h3>Our Favorite Day</h3>
+                        <p>Every second spent with you feels like magic.</p>
+                    </div>
+                </div>
+
+                <!-- PHOTO 2 -->
+                <div class="photo-card next" data-index="1">
+                    <!-- Ensure photo2.jpg is in the same folder -->
+                    <img src="photo2.jpg" alt="Memory 2" onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80'">
+                    <div class="photo-caption">
+                        <h3>Unstoppable Laughter</h3>
+                        <p>You make even the simplest moments unforgettable.</p>
+                    </div>
+                </div>
+
+                <!-- PHOTO 3 -->
+                <div class="photo-card next" data-index="2">
+                    <!-- Ensure photo3.jpg is in the same folder -->
+                    <img src="photo3.jpg" alt="Memory 3" onerror="this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80'">
+                    <div class="photo-caption">
+                        <h3>Side by Side</h3>
+                        <p>Through every season, you are my favorite person.</p>
+                    </div>
+                </div>
+
+                <!-- PHOTO 4 -->
+                <div class="photo-card next" data-index="3">
+                    <!-- Ensure photo4.jpg is in the same folder -->
+                    <img src="photo4.jpg" alt="Memory 4" onerror="this.src='https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=600&q=80'">
+                    <div class="photo-caption">
+                        <h3>Here's to More</h3>
+                        <p>Ready to make a million more memories in 2027.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                <button class="btn" style="padding: 0.8rem 1.5rem;" onclick="prevPhoto()">Prev</button>
+                <button class="btn" style="padding: 0.8rem 1.5rem;" onclick="nextPhoto()">Next</button>
+            </div>
+
+            <button class="btn" style="margin-top: 2rem;" onclick="nextSection(3)">
+                <span>Read Your Letter</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 4: LETTER -->
+    <section id="sec-letter" class="page-section">
+        <div class="glass-card">
+            <h2 class="title-serif">A Letter For You</h2>
+            <p class="subtitle">Tap the heart to unseal my message</p>
+
+            <div class="envelope-container" onclick="openLetter()">
+                <div class="envelope">
+                    <div class="heart-seal">
+                        <svg class="heart-svg" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="nextSection(4)">
+                <span>Continue to Finale</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- LETTER MODAL -->
+    <div class="overlay-bg" id="overlay" onclick="closeLetter()"></div>
+    <div class="letter-content" id="letterModal">
+        <h3>My Dearest Muskan,</h3>
+        <p>As another year unfolds, my thoughts naturally turn to you. Looking back at everything we've shared, I'm struck by how you've turned ordinary days into my favorite memories.</p>
+        <p>You bring a warmth and light into my life that I didn't know was missing. Thank you for being my safe place, my loudest laughter, and my favorite adventure.</p>
+        <p>Here is to stepping into 2027 hand in hand, facing whatever comes next with the same quiet certainty we’ve built. You mean the world to me.</p>
+        <div class="letter-signoff">Forever yours, Duggu</div>
+    </div>
+
+    <!-- SECTION 5: FINALE -->
+    <section id="sec-finale" class="page-section">
+        <div class="glass-card">
+            <div class="finale-title">Happy New Year</div>
+            <h2 class="title-serif" style="font-size: 3rem; margin-bottom: 1rem;">2027</h2>
+            <p class="subtitle">May this year bring us even closer than the last.</p>
+
+            <button class="btn" onclick="resetJourney()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/></svg>
+                <span>Watch Again</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- NAVIGATION ARROWS -->
+    <div class="nav-arrow" id="navArrows">
+        <button class="nav-btn" onclick="prevSection()" aria-label="Previous Section">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <button class="nav-btn" onclick="nextStep()" aria-label="Next Section">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <script>
+        // Starfield
+        const starCanvas = document.getElementById('starfield');
+        const starCtx = starCanvas.getContext('2d');
+        let stars = [];
+
+        function initStars() {
+            starCanvas.width = window.innerWidth;
+            starCanvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 150; i++) {
+                stars.push({
+                    x: Math.random() * starCanvas.width,
+                    y: Math.random() * starCanvas.height,
+                    size: Math.random() * 2,
+                    opacity: Math.random()
+                });
+            }
+        }
+
+        function drawStars() {
+            starCtx.clearRect(0,0, starCanvas.width, starCanvas.height);
+            for (let star of stars) {
+                starCtx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+                starCtx.beginPath();
+                starCtx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+                starCtx.fill();
+            }
+        }
+
+        // Particle Finale
+        const partCanvas = document.getElementById('particle-canvas');
+        const partCtx = partCanvas.getContext('2d');
+        let particles = [];
+
+        function initParticles() {
+            partCanvas.width = window.innerWidth;
+            partCanvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: partCanvas.width / 2,
+                    y: partCanvas.height / 2,
+                    vx: (Math.random() - 0.5) * 8,
+                    vy: (Math.random() - 0.5) * 8 - 2,
+                    size: Math.random() * 6 + 2,
+                    color: i % 2 === 0 ? '#E11D48' : '#D4AF37',
+                    alpha: 1
+                });
+            }
+        }
+
+        function drawParticles() {
+            partCtx.clearRect(0, 0, partCanvas.width, partCanvas.height);
+            for (let p of particles) {
+                partCtx.save();
+                partCtx.globalAlpha = p.alpha;
+                partCtx.fillStyle = p.color;
+                partCtx.beginPath();
+                partCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                partCtx.fill();
+                partCtx.restore();
+
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= 0.01;
+            }
+        }
+
+        function animate() {
+            drawStars();
+            requestAnimationFrame(animate);
+        }
+
+        // Sections Navigation
+        const sections = ['sec-hero', 'sec-path', 'sec-memories', 'sec-letter', 'sec-finale'];
+        let currentIdx = 0;
+
+        function showSection(idx) {
+            sections.forEach((id, i) => {
+                const el = document.getElementById(id);
+                if (i === idx) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+
+            // Hide nav arrows on final screen
+            const nav = document.getElementById('navArrows');
+            if (idx === sections.length - 1) {
+                nav.style.opacity = '0';
+                nav.style.pointerEvents = 'none';
+                initParticles();
+                let pLoop = setInterval(() => {
+                    drawParticles();
+                }, 30);
+                setTimeout(() => clearInterval(pLoop), 3000);
+            } else {
+                nav.style.opacity = '1';
+                nav.style.pointerEvents = 'auto';
+            }
+        }
+
+        function nextSection(idx) {
+            currentIdx = idx + 1;
+            if (currentIdx >= sections.length) currentIdx = 0;
+            showSection(currentIdx);
+        }
+
+        function nextStep() {
+            currentIdx++;
+            if (currentIdx >= sections.length) currentIdx = 0;
+            showSection(currentIdx);
+        }
+
+        function prevSection() {
+            currentIdx--;
+            if (currentIdx < 0) currentIdx = 0;
+            showSection(currentIdx);
+        }
+
+        function resetJourney() {
+            currentIdx = 0;
+            showSection(0);
+        }
+
+        // Gallery Swipe
+        let currentPhoto = 0;
+        const totalPhotos = 4;
+
+        function updateGallery() {
+            const cards = document.querySelectorAll('.photo-card');
+            cards.forEach((card, idx) => {
+                card.classList.remove('active', 'prev', 'next');
+                if (idx === currentPhoto) {
+                    card.classList.add('active');
+                } else if (idx === currentPhoto - 1 || (currentPhoto === 0 && idx === totalPhotos - 1)) {
+                    card.classList.add('prev');
+                } else {
+                    card.classList.add('next');
+                }
+            });
+        }
+
+        function nextPhoto() {
+            currentPhoto = (currentPhoto + 1) % totalPhotos;
+            updateGallery();
+        }
+
+        function prevPhoto() {
+            currentPhoto = (currentPhoto - 1 + totalPhotos) % totalPhotos;
+            updateGallery();
+        }
+
+        // Letter
+        function openLetter() {
+            document.getElementById('overlay').classList.add('active');
+            document.getElementById('letterModal').classList.add('open');
+        }
+
+        function closeLetter() {
+            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('letterModal').classList.remove('open');
+        }
+
+        // Audio
+        const audio = document.getElementById('bgMusic');
+        const waves = document.getElementById('soundWaves');
+        let isPlaying = false;
+
+        document.getElementById('audioToggle').addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                waves.classList.remove('playing');
+            } else {
+                audio.play();
+                waves.classList.add('playing');
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Initialize
+        window.addEventListener('resize', initStars);
+        initStars();
+        animate();
+        updateGallery();
+    </script>
+</body>
+</html>
